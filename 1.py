@@ -3,10 +3,16 @@ from concurrent.futures import ThreadPoolExecutor
 import warnings
 warnings.filterwarnings('ignore')
 
-email = input("Enter Your Email: ")
-threads = int(input("Threads (1-10): ") or "2")
-use_tor = input("Use Tor? (y/n): ").lower() == 'y'
+# API se email catch karne ke liye
+if len(sys.argv) > 1:
+    email = sys.argv[1]
+else:
+    print("Error: Email argument pass nahi hua.")
+    sys.exit()
 
+# Background run ke liye threads aur tor ko fix (hardcode) kar diya hai
+threads = 2
+use_tor = False
 checked = 0
 found = False
 lock = threading.Lock()
