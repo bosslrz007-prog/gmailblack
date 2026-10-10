@@ -12,9 +12,18 @@ warnings.filterwarnings('ignore')
 
 urllib3.disable_warnings()
 
-email = input("Enter Your Email: ").strip()
-threads = int(input("Threads (1-10): ") or "5")
-use_tor = input("Use Tor? (y/n): ").lower() == 'y'
+import sys 
+
+# API se email catch karne ke liye
+if len(sys.argv) > 1:
+    email = sys.argv[1].strip()
+else:
+    print("Error: Email argument pass nahi hua.")
+    sys.exit()
+
+# Background ke liye settings fix kar di hain (pehle default 5 tha)
+threads = 5
+use_tor = False
 
 checked = 0
 lock = threading.Lock()
