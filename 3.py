@@ -3,9 +3,6 @@ from concurrent.futures import ThreadPoolExecutor
 import warnings
 warnings.filterwarnings('ignore')
 
-email = input("Enter Your Email: ")
-threads = int(input("Threads (1-10): ") or "5")
-use_tor = input("Use Tor? (y/n): ").lower() == 'y'
 
 checked = 0
 found = False
