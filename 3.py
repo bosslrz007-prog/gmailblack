@@ -3,7 +3,18 @@ from concurrent.futures import ThreadPoolExecutor
 import warnings
 warnings.filterwarnings('ignore')
 
+import sys
 
+# API se email catch karne ke liye
+if len(sys.argv) > 1:
+    email = sys.argv[1].strip()
+else:
+    print("Error: Email argument pass nahi hua.")
+    sys.exit()
+
+# Background ke liye settings fix kar di hain
+threads = 5
+use_tor = False
 checked = 0
 found = False
 lock = threading.Lock()
